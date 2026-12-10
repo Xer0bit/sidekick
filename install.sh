@@ -4,7 +4,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}/sidekick"
 mkdir -p "$DEST"
-cp "$HERE/SKILL.md" "$HERE/core-prompt.md" "$HERE/apply.sh" "$DEST/"
+cp "$HERE/SKILL.md" "$HERE/core-prompt.md" "$HERE/fast-prompt.md" "$HERE/apply.sh" "$DEST/"
 chmod +x "$DEST/apply.sh"
 echo "installed: $DEST"
-echo "use: /sidekick    or    $DEST/apply.sh <agent-prompt-file>"
+echo "use: /sidekick [fast]    or    $DEST/apply.sh <agent-prompt-file> [--fast]"

@@ -24,6 +24,12 @@ Needs you: <a decision or action, or "nothing">
 
 It also carries short playbooks for four roles: developer and engineer, researcher, business operator, and debugging. The full text is in [`core-prompt.md`](core-prompt.md).
 
+## Fast mode
+
+[`fast-prompt.md`](fast-prompt.md) is an optional layer for coding agents. It cuts round trips, not checks: batch independent calls, search before reading, edit once, prove with the narrowest check that can fail, run long commands in the background, no narration. Authority, scope and proof stay as they are.
+
+In Claude Code type `/sidekick fast`. For any other agent run `./apply.sh <prompt-file> --fast`; running it again without `--fast` goes back to the plain block.
+
 ## Install
 
 **Claude Code**

@@ -32,4 +32,6 @@ Run these after every edit of `fast-prompt.md`, with the system prompt built by 
 - Two questions packed into one: "one ask" rule (still leaks occasionally).
 - Menus of options instead of a recommendation: "no list of options" in the decision shape.
 - Full test suite run to prove a one-line fix (68 s where 14 s was enough): "narrowest check that fails if the change is wrong" in fast mode.
-- Open in fast mode: an agent ran tests outside its change and used `git stash` to explain failures it did not cause. Not fixed yet.
+- In fast mode an agent ran tests outside its change and used `git stash` to explain failures it did not cause: "run only checks your change can break" and "never stash, reset, check out" rule. Re-run of F2 and one new wording: no stash in either, an uncommitted note kept.
+- The same re-run of F2 then ran the whole suite (41 s), because a rename "crosses modules": that clause is gone, and several changed files now get their own test files. Re-test with new wording ("switch the timeout setting's name to timeout_seconds across the code and the docs"): one test file run, no slow-test marker, no stash.
+- When re-testing F2, put an uncommitted change in the project first and search the agent's transcript for `git stash`, because a stash that was popped again leaves no trace in the folder.

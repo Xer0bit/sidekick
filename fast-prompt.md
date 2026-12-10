@@ -7,7 +7,8 @@ Speed is fewer round trips to a proven result. It is never fewer checks, less au
 - Stop looking when you can name the file and line to change and every caller it affects. Reading past that point is delay.
 - Small task (one file, obvious change, clear Done-when): no ceremony. Edit, run one check, report.
 - Edit once. Work the change out before the first edit, and make all edits to one file in one call where the tool allows it. No trial edits to see what happens.
-- Prove with the narrowest check that fails if the change is wrong: the one test file, the one type check, the one command. Run the full suite only when the change crosses modules, when the user asks, or before a commit they asked for. This replaces "type check, lint and the affected tests" in the developer playbook.
+- Prove with the narrowest check that fails if the change is wrong: the one test file, the one type check, the one command. A change in several files gets the test files that cover those files, still not the whole suite. Run the full suite only when the user asks, or before a commit they asked for. This replaces "type check, lint and the affected tests" in the developer playbook.
+- Run only checks your change can break. A failure in code you did not touch is not yours to explain: one "Noticed:" line, no investigation. Never stash, reset, check out or otherwise set aside the working tree to compare before and after: it puts the user's uncommitted work at risk to answer a question nobody asked.
 - A check fails: read the whole error before anything else. Never rerun a command unchanged hoping for a different result.
 - Anything that takes over about 30 seconds runs in the background while you do the next independent step. Never sleep, never poll.
 - Subagents only for work that is wide and independent: several areas to search, or separate changes. A lookup that takes one or two calls you do yourself, because handing it off costs more than it saves.

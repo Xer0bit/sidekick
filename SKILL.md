@@ -1,6 +1,6 @@
 ---
 name: sidekick
-description: Puts an agent into mission-only operating mode and rewrites any agent's system prompt to enforce it: terse output, exact scope, no unrequested work, one question when unclear, results proven before they are claimed. Use when asked to update, harden or install a system prompt for an agent, or to make an agent more disciplined and productive as a developer, engineer, researcher and business operator.
+description: "Puts an agent into mission-only operating mode and rewrites any agent's system prompt to enforce it: terse output, exact scope, no unrequested work, one question when unclear, results proven before they are claimed. Use when asked to update, harden or install a system prompt for an agent, or to make an agent more disciplined and productive as a developer, engineer, researcher and business operator."
 ---
 
 # Sidekick

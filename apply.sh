@@ -40,7 +40,9 @@ fi
 if cmp -s "$f" "$tmp"; then echo "no change"; rm -f "$tmp"; exit 0; fi
 diff -u "$f" "$tmp" || true
 if [ "$dry" = 1 ]; then rm -f "$tmp"; echo "(dry run: nothing written)"; exit 0; fi
-cp -p "$f" "$f.bak-$(date +%Y%m%d%H%M%S)"
+b="$f.bak-$(date +%Y%m%d%H%M%S)"
+while [ -e "$b" ]; do b="$b.1"; done  # two changes in one second must not overwrite the first backup
+cp -p "$f" "$b"
 cat "$tmp" > "$f"
 rm -f "$tmp"
 echo "updated $f (backup kept next to it)"

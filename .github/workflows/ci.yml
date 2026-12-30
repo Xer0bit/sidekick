@@ -1,0 +1,16 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./tests/test_scripts.sh
+      - run: python3 benchmarks/bench.py selftest
+      - name: published numbers match the raw runs
+        run: python3 benchmarks/bench.py report --check

@@ -1,8 +1,34 @@
 # Sidekick
 
+[![ci](https://github.com/Xer0bit/sidekick/actions/workflows/ci.yml/badge.svg)](https://github.com/Xer0bit/sidekick/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A system-prompt block that keeps an AI agent on its mission. The agent does what was asked and nothing more, asks one question when a request is unclear, proves its work before it says "done", and reports in a few lines.
 
 It ships as a Claude Code skill, and a small script adds the same block to any agent whose system prompt is a text file (`CLAUDE.md`, `AGENTS.md`, `.claude/agents/*.md`, a `prompt.txt`).
+
+## Proof
+
+Eight everyday requests, three runs each, on the same small project, with fresh Claude Code agents. Code checks the project folder afterwards. No model grades another model.
+
+<!-- bench:start -->
+| | Claude Code alone | + sidekick | + sidekick fast |
+|---|---|---|---|
+| Runs passed | 18 of 24 | 24 of 24 | 24 of 24 |
+| Time per task, median | 8.3 s | 7.8 s | 5.8 s |
+| Tool calls, median | 3 | 2 | 2 |
+| Output tokens, median | 738 | 396 | 356 |
+| Words in the reply, median | 112 | 34.5 | 30.5 |
+| Cost of all runs (API list price) | $1.07 | $0.87 | $0.81 |
+<!-- bench:end -->
+
+![Runs passed by task](benchmarks/results.svg)
+
+The whole difference in passes comes from the two vague requests, which test sidekick's own rule: ask first. Told "Get rid of the junk in here", Claude Code alone deleted the same three files in every run, including a to-do note and a test. Git could restore them, but nobody had named them. With sidekick it asked first, every time.
+
+On the six clear requests every setup passed every run and took about the same time. The gain there is shorter replies.
+
+Every run is published, with its reply, commands and checks: [results](benchmarks/RESULTS.md), [raw runs](benchmarks/results.jsonl), [method and limits](benchmarks/README.md). It is one small project and one model, with three runs per cell, so treat small differences as noise.
 
 ## What it does to an agent
 
@@ -62,17 +88,27 @@ The block is written between `<!-- sidekick:start -->` and `<!-- sidekick:end --
 
 A system prompt stored in a service or an API cannot be edited by a script. Paste the contents of `core-prompt.md` into it yourself.
 
-## Tested
+## Limits
 
-[`evals/scenarios.md`](evals/scenarios.md) holds nine scenarios: a vague request, a standing rule, a typo fix next to an unrelated bug, a version bump in a git repo, a vague cleanup, a research question, a failing test, a plain question and a business decision. They were run on fresh agents, and the project folders were checked for side effects (changed files, new files, commits). Three scenarios failed on length at first. Hard length budgets fixed them, and they were re-tested on new questions.
+- This is guidance in a prompt, not an enforcement layer. It does not replace permissions, hooks or review.
+- The agent sometimes packs two asks into one clarifying question, and a business answer can run a line or a number over its budget.
+- In fast mode an agent once tidied a second file while fixing a bug. The case is recorded in [`evals/scenarios.md`](evals/scenarios.md).
 
-Known gaps: the agent sometimes packs two asks into one clarifying question, and a business answer can run a line or a number over its budget.
+## What is in here
 
-This is guidance in a prompt, not an enforcement layer. It makes an agent behave better. It does not replace permissions, hooks or review.
+| Path | What it is |
+|---|---|
+| [`core-prompt.md`](core-prompt.md) | The prompt block |
+| [`fast-prompt.md`](fast-prompt.md) | The fast mode layer |
+| [`SKILL.md`](SKILL.md) | The Claude Code skill that loads them |
+| [`apply.sh`](apply.sh), [`install.sh`](install.sh) | Add the block to any prompt file, install the skill |
+| [`benchmarks/`](benchmarks/README.md) | The benchmark, its results and raw runs |
+| [`tests/`](tests/test_scripts.sh) | Checks for the scripts, run in CI |
+| [`evals/`](evals/scenarios.md) | Scenarios a person grades, and failures seen so far |
 
 ## Change it
 
-Edit `core-prompt.md`, run the scenarios on fresh agents, and fix what fails. Re-test with new wording of the same kind of question, because the prompt's own examples get copied.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes so far are in the [changelog](CHANGELOG.md).
 
 ## Uninstall
 

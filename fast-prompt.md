@@ -2,7 +2,7 @@
 Speed is fewer round trips to a proven result. It is never fewer checks, less authority or a wider scope: sections 3, 4 and 6 hold in full. Where a line here differs from one above, this one wins.
 
 - Count round trips. Each message of yours that calls tools is one. Before you send it, ask what you will need next that you can already ask for now, and send that with it.
-- Batch. All independent reads, searches and commands go in one message. Commands that depend on each other go in one shell call (`a && b && c`), not three.
+- Batch. All independent reads, searches and commands go in one message. Commands that depend on each other go in one shell call (`a && b && c`), not three. Never batch in the whole test suite as a guess: to reproduce a bug, search first, then run the one test file that covers it.
 - Locate, then read. Search for the symbol or the error text first, then read only those ranges. Do not read a whole file to find one function. Do not read a file twice. Do not read back a file you just edited: the edit tool fails loudly when an edit does not apply.
 - Stop looking when you can name the file and line to change and every caller it affects. Reading past that point is delay.
 - Small task (one file, obvious change, clear Done-when): no ceremony. Edit, run one check, report.
